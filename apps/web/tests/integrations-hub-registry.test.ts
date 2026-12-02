@@ -68,9 +68,10 @@ describe("integration registry", () => {
     }
   });
 
-  it("only lists the providers the student backend implements", () => {
+  it("lists the student integrations and the QR preview", () => {
     expect([...integrationProviderIds].sort()).toEqual(
       [
+        "whatsapp_qr",
         "uazapi_byo",
         "nod_api",
         "waha",
@@ -153,6 +154,7 @@ describe("integration registry", () => {
         .filter((p) => integrationTabForCategory(p.category) === tab)
         .map((p) => p.id);
     expect(inTab("whatsapp")).toEqual([
+      "whatsapp_qr",
       "uazapi_byo",
       "meta_cloud",
       "waha",
@@ -316,7 +318,7 @@ describe("buildIntegrationCards", () => {
 
     const whatsapp = cardsForTab(cards, "whatsapp");
     expect(ids(whatsapp.active).sort()).toEqual(["uazapi_byo", "waha", "zapi"]);
-    expect(ids(whatsapp.available).sort()).toEqual(["meta_cloud", "nod_api"]);
+    expect(ids(whatsapp.available).sort()).toEqual(["meta_cloud", "nod_api", "whatsapp_qr"]);
     // "Em breve": never connectable; an existing connection stays manageable.
     const nod = cards.find((card) => card.id === "nod_api");
     expect(nod?.comingSoon).toBe(true);

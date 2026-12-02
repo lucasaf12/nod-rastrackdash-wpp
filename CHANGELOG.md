@@ -7,6 +7,12 @@ Version 1.0.0 was the initial public release of the `nod-rastrackdash-wpp` stude
 
 ## [Unreleased]
 
+Notas de atualização: [docs/releases/unreleased.json](docs/releases/unreleased.json).
+
+### Added
+
+- Prévia das telas Conversas e Ranking com dados de exemplo e do fluxo de WhatsApp por QR Code em Integrações.
+
 ## [1.8.3] - 2026-11-27
 
 Upgrade notes for students: [`docs/releases/1.8.3.json`](docs/releases/1.8.3.json). **Migration: one additive migration (`MetaAd.previewMissUntil`). No new variable.**

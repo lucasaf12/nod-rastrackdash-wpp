@@ -7,6 +7,8 @@ import "../styles/glass.css";
 import "../styles/density-reports.css";
 import "../styles/density-pages.css";
 import "../styles/density-overview.css";
+import "../styles/conversations.css";
+import "../styles/ranking.css";
 import { defaultBrandConfig, getBrandConfig } from "../lib/brand";
 
 const presentationModeBootstrap = `

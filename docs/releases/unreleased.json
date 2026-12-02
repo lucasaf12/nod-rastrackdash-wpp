@@ -1,15 +1,20 @@
 {
   "version": "PENDENTE: versão definida pelo mantenedor",
-  "title": "PENDENTE: título da atualização",
-  "summary": "PENDENTE: benefício e impacto para o aluno",
-  "changes": "PENDENTE: novidades e melhorias incluídas",
+  "title": "Prévia de Conversas, Ranking e WhatsApp por QR Code",
+  "summary": "Navegue pelas três telas no painel autenticado e teste o fluxo com dados de exemplo.",
+  "changes": "Conversas e Ranking exibem dados de exemplo. O painel QR simula o fluxo de conexão. Os controles da prévia não gravam alterações nem enviam mensagens.",
   "fixes": "",
-  "requirements": "PENDENTE: requisitos reais ou declaração de que não mudaram",
-  "upgradeGuide": "PENDENTE: preparar passos verificados\nBackup: informar cópia e cuidados aplicáveis.\nMigration: informar quais e a ordem, ou não se aplica.\nVariáveis de ambiente: informar nomes e finalidade, sem valores secretos.\nPreservação de customizações: preservar alterações locais do aluno.\nVerificação: informar verificações e resultado esperado.",
-  "rollback": "PENDENTE: procedimento de recuperação verificado e limitações",
-  "minVersion": null,
+  "requirements": "Painel web do RastrackDash 1.8.3 com as dependências existentes.",
+  "upgradeGuide": "Backup: preserve o commit anterior do painel no Git e confira o deploy anterior na Vercel.\nMigration: não se aplica.\nVariáveis de ambiente: nenhuma nova. Preserve a configuração atual.\nPreservação de customizações: revise a branch antes de mesclar.\nVerificação: abra Conversas, Ranking e Integrações em uma prévia autenticada da Vercel e confira os avisos de demonstração.",
+  "rollback": "Promova o deploy anterior do painel ou reverta o commit no fork. A alteração é apenas no painel web e não modifica dados do PostgreSQL.",
+  "minVersion": "1.8.3",
   "breakingChange": false,
-  "components": "BOTH",
+  "components": "WEB",
   "links": [],
-  "tags": []
+  "tags": [
+    "conversas",
+    "ranking",
+    "whatsapp",
+    "prévia"
+  ]
 }

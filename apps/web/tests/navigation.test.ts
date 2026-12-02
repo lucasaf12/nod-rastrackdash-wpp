@@ -45,8 +45,10 @@ describe("navigation", () => {
     expect(clientNavigation.map((item) => item.id)).toEqual([
       "overview",
       "leads",
+      "conversations",
       "crm",
       "reports",
+      "ranking",
       "events",
       "integrations",
       "conversions",

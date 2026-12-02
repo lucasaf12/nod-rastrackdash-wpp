@@ -39,3 +39,5 @@ instead of a broken image.
 | `xmax.svg` | XMAX CRM (conversões pelas etapas da oportunidade, 2026-11-26); plain wordmark placeholder, no official XMAX artwork with usage terms collected yet. PENDENTE: get the official XMAX logo and its usage permission and swap the file, keeping the name. |
 
 Providers that arrive in later updates add their own logo file and a row here.
+
+`whatsapp-qr.svg`: ilustração local fornecida no pacote da prévia de QR Code.

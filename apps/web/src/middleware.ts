@@ -3,8 +3,10 @@ import { NextResponse, type NextRequest } from "next/server";
 const protectedPrefixes = [
   "/overview",
   "/leads",
+  "/conversations",
   "/crm",
   "/reports",
+  "/ranking",
   "/events",
   "/integrations",
   "/conversions",
@@ -52,8 +54,10 @@ export const config = {
   matcher: [
     "/overview/:path*",
     "/leads/:path*",
+    "/conversations/:path*",
     "/crm/:path*",
     "/reports/:path*",
+    "/ranking/:path*",
     "/events/:path*",
     "/integrations/:path*",
     "/conversions/:path*",

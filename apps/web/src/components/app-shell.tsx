@@ -13,12 +13,14 @@ import {
   ChevronsUpDown,
   LayoutDashboard,
   Menu,
+  MessagesSquare,
   PanelLeftClose,
   PanelLeftOpen,
   Plug,
   Send,
   Settings2,
   ShieldCheck,
+  Trophy,
   SquareKanban,
   UsersRound,
   X,
@@ -49,8 +51,10 @@ type ClientNavigationId = (typeof clientNavigation)[number]["id"];
 const navigationIconById: Record<ClientNavigationId, LucideIcon> = {
   overview: LayoutDashboard,
   leads: UsersRound,
+  conversations: MessagesSquare,
   crm: SquareKanban,
   reports: BarChart3,
+  ranking: Trophy,
   events: Send,
   integrations: Plug,
   conversions: Zap,
@@ -60,7 +64,7 @@ const navigationIconById: Record<ClientNavigationId, LucideIcon> = {
 const navigationGroupDefinitions = [
   {
     label: "Operação",
-    ids: ["overview", "leads", "crm", "reports", "events"],
+    ids: ["overview", "leads", "conversations", "crm", "reports", "ranking", "events"],
   },
   {
     label: "Gestão",

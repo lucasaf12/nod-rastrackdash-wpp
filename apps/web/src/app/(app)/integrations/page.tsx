@@ -53,6 +53,7 @@ import {
   rotateIntegrationEndpointAction,
   setRulePublicUrlAction,
 } from "./single-url/single-url-actions";
+import { WhatsappQrPanel } from "./whatsapp-qr-panel";
 import { XmaxPayloadExample } from "../conversions/xmax-payload-example";
 import { legacyUrlsFor } from "./single-url/single-url-copy";
 import { loadSingleUrlData } from "./single-url/single-url-data";
@@ -2157,6 +2158,7 @@ export default async function IntegrationsPage({
 
   const panels: Partial<Record<IntegrationProviderId, ReactNode>> = {
     uazapi_byo: uazapiPanel,
+    whatsapp_qr: <WhatsappQrPanel />,
     waha: whatsappProviderPanel("waha"),
     ...comingSoonPanels,
     meta_cloud: inboundPanel("meta_cloud"),

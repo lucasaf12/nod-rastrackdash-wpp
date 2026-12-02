@@ -14,6 +14,7 @@
  */
 
 export const integrationCategories = [
+  "whatsapp_session",
   "whatsapp_number",
   "whatsapp_official",
   "attendance",
@@ -57,7 +58,7 @@ export const integrationTabs: readonly IntegrationTabDefinition[] = [
     hashAliases: [],
     description:
       "Por onde as conversas dos anúncios chegam: a sua instância Uazapi, a sua WAHA (motor GoWS) ou a API oficial do WhatsApp (Cloud API), conectada direto à Meta. Z-API e NOD API estão em breve.",
-    categories: ["whatsapp_number", "whatsapp_official"],
+    categories: ["whatsapp_session", "whatsapp_number", "whatsapp_official"],
   },
   {
     id: "attendance",
@@ -95,6 +96,7 @@ export const integrationTabs: readonly IntegrationTabDefinition[] = [
 ];
 
 export const integrationCategoryLabels: Record<IntegrationCategory, string> = {
+  whatsapp_session: "Conexão via sessão",
   whatsapp_number: "Instância WhatsApp",
   whatsapp_official: "API oficial da Meta",
   attendance: "Atendimento e vendas",
@@ -103,6 +105,7 @@ export const integrationCategoryLabels: Record<IntegrationCategory, string> = {
 };
 
 export const integrationProviderIds = [
+  "whatsapp_qr",
   "uazapi_byo",
   "nod_api",
   "waha",
@@ -204,6 +207,8 @@ type LogoAsset = { file: string; surface: "dark" | "light" };
 
 /** Official logos where available; plain wordmark fallbacks otherwise. */
 const logoAssets: Record<IntegrationProviderId, LogoAsset> = {
+  // Pedido A15 do Lucas: conexão do WhatsApp do cliente por QR Code (prévia visual).
+  whatsapp_qr: { file: "whatsapp-qr.svg", surface: "dark" },
   uazapi_byo: { file: "uazapi.svg", surface: "dark" },
   nod_api: { file: "nod-api.svg", surface: "dark" },
   waha: { file: "waha.png", surface: "light" },
@@ -239,6 +244,19 @@ function logoSurface(id: IntegrationProviderId): "dark" | "light" {
 }
 
 export const integrationProviders: readonly IntegrationProviderDefinition[] = [
+  {
+    // A15 (Lucas, 30/11/2026): conectar o WhatsApp do cliente por QR Code, como no WhatsApp Web.
+    // Por enquanto só a tela (prévia); a sessão real fica em docs/TAREFAS-LUCAS.md.
+    id: "whatsapp_qr",
+    name: "WhatsApp QR Code (prévia)",
+    category: "whatsapp_session",
+    logo: integrationLogoPath("whatsapp_qr"),
+    initials: "QR",
+    logoSurface: logoSurface("whatsapp_qr"),
+    description:
+      "Experimente o fluxo de conexão por QR Code em uma demonstração.",
+    gate: { kind: "always" },
+  },
   {
     id: "uazapi_byo",
     name: "Uazapi",
