@@ -12,6 +12,7 @@ Notas de atualização: [docs/releases/unreleased.json](docs/releases/unreleased
 ### Added
 
 - Prévia das telas Conversas e Ranking com dados de exemplo e do fluxo de WhatsApp por QR Code em Integrações.
+- Ranking de campanhas da Meta com dados de Relatórios, filtros por período e conta e ordenação de desempenho.
 
 ## [1.8.3] - 2026-11-27
 
