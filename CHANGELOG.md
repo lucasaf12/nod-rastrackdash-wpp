@@ -14,6 +14,10 @@ Notas de atualização: [docs/releases/unreleased.json](docs/releases/unreleased
 - Prévia das telas Conversas e Ranking com dados de exemplo e do fluxo de WhatsApp por QR Code em Integrações.
 - Ranking de campanhas da Meta com dados de Relatórios, filtros por período e conta e ordenação de desempenho.
 
+### Fixed
+
+- O Ranking exibe campanhas ativas primeiro. Em caso de empate na métrica, prioriza campanhas com investimento ou conversas na Meta no período.
+
 ## [1.8.3] - 2026-11-27
 
 Upgrade notes for students: [`docs/releases/1.8.3.json`](docs/releases/1.8.3.json). **Migration: one additive migration (`MetaAd.previewMissUntil`). No new variable.**

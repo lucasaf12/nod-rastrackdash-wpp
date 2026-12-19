@@ -3,7 +3,7 @@
   "title": "Ranking de campanhas da Meta com dados reais",
   "summary": "Compare campanhas do workspace no Ranking com base na mesma fonte de Relatórios.",
   "changes": "Ranking de campanhas da Meta com período, conta e ordenação. Conversas e o fluxo de QR permanecem demonstrativos.",
-  "fixes": "",
+  "fixes": "O Ranking exibe campanhas ativas primeiro. Em caso de empate na métrica, prioriza campanhas com investimento ou conversas na Meta no período.",
   "requirements": "Painel web do RastrackDash 1.8.3 com as dependências existentes.",
   "upgradeGuide": "Backup: preserve o commit e o deploy anterior do painel.\nMigration: não se aplica.\nVariáveis de ambiente: nenhuma nova.\nPreservação de customizações: aplique na branch de testes do fork.\nVerificação: compare o Ranking e Relatórios para o mesmo workspace, período e conta em uma prévia autenticada.",
   "rollback": "Promova o deploy anterior do painel ou reverta o commit no fork. A alteração é apenas no painel web e não modifica dados do PostgreSQL.",

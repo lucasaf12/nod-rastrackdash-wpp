@@ -57,8 +57,14 @@ export default async function RankingPage({
     if (sort === "roas") return row.roasAcquisition ?? -1;
     return row.realConversations;
   };
+  const hasActivity = (row: CampaignReportRowDto) =>
+    row.spendCents > 0 || row.metaConversationsStarted > 0;
   const rows = [...(report?.campaigns ?? [])].sort(
-    (a, b) => metric(b) - metric(a) || a.name.localeCompare(b.name, "pt-BR"),
+    (a, b) =>
+      Number(b.status === "active") - Number(a.status === "active") ||
+      metric(b) - metric(a) ||
+      Number(hasActivity(b)) - Number(hasActivity(a)) ||
+      a.name.localeCompare(b.name, "pt-BR"),
   );
   const accounts = new Map<string, string>();
   for (const row of rows) {
