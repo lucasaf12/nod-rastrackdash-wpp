@@ -375,6 +375,44 @@ function rowsOf(report: Record<string, unknown>, level: Level): ReportRow[] {
   return report[level.rowsKey] as ReportRow[];
 }
 
+it("prioritizes active campaigns across report pages by default", async () => {
+  const { service } = createService([
+    ...Array.from({ length: 24 }, (_, index) => ({
+      n: index + 1,
+      status: "PAUSED",
+      spendCents: 100,
+    })),
+    { n: 25, status: "ACTIVE", spendCents: 0 },
+    { n: 26, status: "ACTIVE", spendCents: 0 },
+  ]);
+
+  const firstPage = await service.getCampaignReportOverview({
+    ...baseInput,
+    page: 1,
+    pageSize: 10,
+  });
+  const lastPage = await service.getCampaignReportOverview({
+    ...baseInput,
+    page: 3,
+    pageSize: 10,
+  });
+
+  expect(firstPage.campaigns.map((row) => row.id)).toEqual([
+    "c-25", "c-26", "c-01", "c-02", "c-03",
+    "c-04", "c-05", "c-06", "c-07", "c-08",
+  ]);
+  expect(lastPage.campaigns.map((row) => row.id)).toEqual([
+    "c-19", "c-20", "c-21", "c-22", "c-23", "c-24",
+  ]);
+  expect(lastPage.pagination).toEqual({
+    page: 3,
+    pageSize: 10,
+    totalItems: 26,
+    totalPages: 3,
+  });
+  expect(lastPage.totals).toEqual(firstPage.totals);
+});
+
 describe.each(levels)(
   "MetaReportingService sort before pagination ($label)",
   (level) => {

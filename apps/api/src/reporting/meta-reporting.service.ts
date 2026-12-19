@@ -2882,8 +2882,15 @@ export class MetaReportingService {
         : selectedCampaigns.length > 1
           ? new Map([...childMetricByCampaign, ...dailyMetricByCampaign])
           : childMetricByCampaign;
+    // Prioritize active campaigns across pages in the default table order.
+    const campaignsForTable =
+      !input.sort && (input.page || input.pageSize)
+        ? [...filteredCampaigns].sort(
+            (a, b) => Number(b.status === "ACTIVE") - Number(a.status === "ACTIVE"),
+          )
+        : filteredCampaigns;
     const paginated = this.paginateReportRows(
-      filteredCampaigns,
+      campaignsForTable,
       input,
       (campaign) => ({
         ...this.toReportRow(

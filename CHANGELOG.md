@@ -17,6 +17,7 @@ Notas de atualização: [docs/releases/unreleased.json](docs/releases/unreleased
 ### Fixed
 
 - O Ranking exibe campanhas ativas primeiro. Em caso de empate na métrica, prioriza campanhas com investimento ou conversas na Meta no período.
+- Relatórios exibe campanhas ativas primeiro na ordem padrão da tabela, inclusive quando estavam em outras páginas.
 
 ## [1.8.3] - 2026-11-27
 
